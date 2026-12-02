@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>走走遊學 WALKO 遊學潛能測驗</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one centered column, one step per screen. WALKO brand: ink black, mist blue, sand beige. */
+:root {
+  --bg: #111315;
+  --surface: #1C1F23;
+  --ink: #F2F4F6;
+  --muted: #B4BCC3;
+  --line: #353B41;
+  --sea: #A9CDE4;
+  --sea-soft: #22313C;
+  --mango: #8AB2CC;
+  --mango-ink: #0E1A22;
+  --sand: #E5DDCE;
+  --coral: #8AB2CC;
+  --coral-ink: #0E1A22;
+  --line-green: #06C755;
+  --cover: #2B4456;
+  --cover-ink: #F2F4F6;
+  --danger: #FF6B6B;
+  --font-display: "Outfit", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --radius: 14px;
+  color-scheme: dark;
+}
+.logo-light { display: none; }
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
+.brand img { height: 26px; width: auto; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.35; }
+h1 { font-size: clamp(28px, 7vw, 38px); }
+h2 { font-size: clamp(22px, 5.5vw, 27px); }
+h3 { font-size: 18px; color: var(--sea); }
+p { margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--sea); font-weight: 700; }
+.lead { color: var(--muted); }
+.hl { background: var(--mango); color: var(--mango-ink); padding: 1px 8px; border-radius: 6px; font-weight: 700; white-space: nowrap; }
+.btn.btn-outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.peeks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.peeks li { display: flex; gap: 10px; align-items: baseline; }
+.peeks li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--mango); transform: translateY(-2px); }
+.btn { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 17px; border-radius: 999px; padding: 14px 22px; text-align: center; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+.btn:focus-visible, .opt:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+.btn-primary { background: var(--coral); color: var(--coral-ink); }
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-line { background: var(--line-green); color: #fff; }
+.btn-ghost { background: transparent; color: var(--muted); padding: 8px 4px; font-weight: 500; font-size: 15px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.progress { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--sea); border-radius: 99px; transition: width .3s ease; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { appearance: none; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; display: flex; gap: 12px; align-items: center; transition: border-color .15s, background .15s; }
+.opt:hover { border-color: var(--sea); }
+.opt.on { border-color: var(--sea); background: var(--sea-soft); }
+.opt .k { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); font-weight: 700; }
+.opt.on .k { background: var(--sea); border-color: var(--sea); color: var(--surface); }
+.opts.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt-img { flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; gap: 0; }
+.opt-img img { display: block; width: 100%; aspect-ratio: 366 / 540; object-fit: cover; }
+.opt-img .cap { display: flex; gap: 8px; align-items: center; padding: 10px 12px; font-size: 14px; line-height: 1.45; }
+.opt-img .k { width: 24px; height: 24px; font-size: 12px; }
+.nav { display: flex; justify-content: space-between; align-items: center; }
+form { display: flex; flex-direction: column; gap: 18px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field > span { font-weight: 700; font-size: 15px; }
+.field small { color: var(--muted); font-weight: 400; }
+input, select { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; width: 100%; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .row2 { grid-template-columns: 1fr; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chip.on { background: var(--sea); border-color: var(--sea); color: var(--mango-ink); font-weight: 700; }
+.err { color: var(--danger); font-size: 14px; font-weight: 500; }
+.field-err { color: var(--danger); font-size: 13px; font-weight: 500; }
+.field.bad input, .field.bad select { border-color: var(--danger); }
+.field.bad .chips .chip { border-color: var(--danger); }
+.req { color: var(--danger); margin-left: 2px; }
+.fine { font-size: 13px; color: var(--muted); }
+/* result */
+.cover { background: var(--cover); color: var(--cover-ink); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.cover img { display: block; width: 100%; aspect-ratio: 800 / 492; object-fit: cover; }
+.cover .txt { padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.cover .eyebrow { color: var(--cover-ink); opacity: .75; }
+.cover h1 { color: var(--cover-ink); }
+.cover p { color: var(--cover-ink); font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { background: var(--mango); color: var(--mango-ink); font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+.needs { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.cities { display: grid; gap: 12px; }
+.city { border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.city .name { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.city .name strong { font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+.city .name span { font-size: 13px; color: var(--sea); font-weight: 700; }
+.city p { font-size: 15px; color: var(--muted); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 420px) { .facts { grid-template-columns: 1fr; } }
+.fact { background: var(--sea-soft); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fact .lbl { font-size: 12px; letter-spacing: .1em; color: var(--sea); font-weight: 700; }
+.fact .val { font-family: var(--font-display); font-size: 22px; }
+.fact p { font-size: 14px; color: var(--muted); }
+.cta { background: var(--surface); border: 2px solid var(--mango); border-radius: var(--radius); padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+.cta .btns { display: flex; flex-direction: column; gap: 10px; }
+.copybox { font-size: 14px; background: var(--bg); border: 1.5px dashed var(--sea); border-radius: 10px; padding: 10px 12px; color: var(--muted); user-select: all; }
+.screen[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .screen { animation: rise .35s ease both; }
+  @keyframes rise { from { transform: translateY(8px); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="brand"><img class="logo-light" src="img/walko-black.png" alt="走走遊學 WALKO"><img class="logo-dark" src="img/walko-white.png" alt="走走遊學 WALKO"><span>走走遊學・海外生活教育媒體</span></div>
+
+  <!-- Intro -->
+  <section class="screen card" id="s-intro">
+    <div class="eyebrow">找到你的遊學潛能人格</div>
+    <h1>你適合菲律賓的<br>哪一座城市？</h1>
+    <p class="lead">用買一杯飲料的時間，回答 <span class="hl">9 個有趣小問題</span>，立刻揭曉你的遊學潛能人格。</p>
+    <ul class="peeks">
+      <li>宿霧、碧瑤、克拉克，哪座城市最適合你</li>
+      <li>你會愛上斯巴達、半斯巴達，還是自由型的學校</li>
+      <li>建議你讀幾週，才看得到進步</li>
+    </ul>
+    <button class="btn btn-primary" id="start">開始測驗</button>
+    <p class="fine">已有超過 100 位同學做過這份測驗</p>
+  </section>
+
+  <!-- Question -->
+  <section class="screen card" id="s-q" hidden>
+    <div class="progress"><span id="q-count">1 / 9</span><div class="bar"><i id="q-bar" style="width:11%"></i></div></div>
+    <h2 id="q-title"></h2>
+    <p class="lead" id="q-hint" hidden></p>
+    <div class="opts" id="q-opts"></div>
+    <div class="nav"><button class="btn btn-ghost" id="q-back">← 上一題</button><span></span></div>
+  </section>
+
+  <!-- Info -->
+  <section class="screen card" id="s-info" hidden>
+    <div class="progress"><span>最後一步</span><div class="bar"><i style="width:100%"></i></div></div>
+    <h2>完成最後一步，領取你的潛能人格與專屬優惠</h2>
+    <form id="info-form" novalidate>
+      <div class="field" data-key="weeks"><span>預計可以讀幾週？<b class="req">*</b></span><div class="chips" data-name="weeks"></div></div>
+      <div class="field" data-key="departure"><span>預計什麼時候出發？<b class="req">*</b></span><div class="chips" data-name="departure"></div></div>
+      <div class="field" data-key="level"><span>目前的英文程度<b class="req">*</b></span>
+        <select id="f-level" name="level">
+          <option value="">請選擇</option>
+          <option>幾乎不太能使用英文</option>
+          <option>會基本句子，但不太敢開口對話</option>
+          <option>可以自我介紹、問路、簡單聊天</option>
+          <option>旅遊時可以自然溝通，偶爾還是會卡住</option>
+          <option>平常就有用英文的機會，但想再進步</option>
+        </select>
+      </div>
+      <div class="field" data-key="source"><span>在哪裡看到我們的？<b class="req">*</b></span><div class="chips" data-name="source"></div></div>
+      <div class="row2">
+        <label class="field" data-key="name"><span>你的名字<b class="req">*</b></span><input id="f-name" name="name" autocomplete="given-name" placeholder="輸入名字"></label>
+        <label class="field" data-key="gender"><span>性別<b class="req">*</b></span>
+          <select id="f-gender" name="gender"><option value="">請選擇</option><option>男</option><option>女</option><option>不透露</option></select>
+        </label>
+      </div>
+      <div class="row2">
+        <label class="field" data-key="birth"><span>出生日期<b class="req">*</b></span><input id="f-birth" name="birth" type="date"></label>
+        <label class="field" data-key="email"><span>電子信箱<b class="req">*</b></span><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      </div>
+      <label class="field" data-key="lineId"><span>LINE ID<b class="req">*</b></span><input id="f-line" name="lineId" placeholder="LINE ID"></label>
+      <p class="err" id="info-err" hidden></p>
+      <button class="btn btn-primary" type="submit" id="submit">看我的結果</button>
+      <p class="fine" style="text-align:center">送出即表示同意走走遊學 WALKO 使用以上資料提供遊學諮詢</p>
+            <div class="nav"><button class="btn btn-ghost" type="button" id="info-back">← 回到題目</button><span></span></div>
+    </form>
+  </section>
+
+  <!-- Result -->
+  <section class="screen" id="s-result" hidden>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="cover">
+        <img id="r-img" alt="">
+        <div class="txt">
+          <div class="eyebrow" id="r-eyebrow"></div>
+          <h1 id="r-name"></h1>
+          <p id="r-tagline"></p>
+        </div>
+      </div>
+      <div class="card">
+        <p id="r-desc"></p>
+        <div class="tags" id="r-tags"></div>
+      </div>
+      <div class="card">
+        <h3>適合你的學習需求</h3>
+        <ol class="needs" id="r-needs"></ol>
+      </div>
+      <div class="card">
+        <h3>推薦你的菲律賓城市</h3>
+        <div class="cities" id="r-cities"></div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="lbl">建議週數</span><span class="val" id="r-weeks"></span><p id="r-weeks-why"></p></div>
+        <div class="fact"><span class="lbl">適合的學校風格</span><span class="val" id="r-style-short"></span><p id="r-style"></p></div>
+      </div>
+      <div class="cta">
+        <h2>想知道哪 3 間學校最適合你？</h2>
+        <p class="lead">加入官方 LINE，把下面的測驗結果貼給我們，預約 30 分鐘一對一諮詢。顧問會依你的目標、預算和時間，給你學校建議與專屬優惠。</p>
+        <div class="btns">
+          <a class="btn btn-line" id="line-msg" href="https://page.line.me/445xbguf" target="_blank" rel="noopener">加官方 LINE，預約諮詢</a>
+          <button class="btn btn-outline" id="copy">複製我的結果文字</button>
+        </div>
+        <div class="copybox" id="copy-text"></div>
+        <p class="fine">加好友後，把上面的文字貼給我們就可以。官方 LINE：@445xbguf</p>
+      </div>
+      <button class="btn btn-ghost" id="restart">重新測驗</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===== 設定 ===== */
+// 部署 Google Apps Script 後，把網址貼在這裡，填答就會寫進 Google 試算表。
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxxuJwEFS5Bq5wV2im3ce9EhoyPVa1OoKxmE2hxF85ECHOJTPbUTjxghygw-zDmeSl5bg/exec";
+
+/* ===== 題目（A 精釀啤酒、B 提神飲料、C 黑咖啡、D 冷泡茶） ===== */
+const QUESTIONS = [
+  { t: "你學英文最大的動力是？", o: [
+    ["能旅行時和當地人自在交流", "A"], ["為了考試或學歷加分", "B"],
+    ["能完整理解電影、Podcast 等內容", "C"], ["想累積一點實力，但不想有壓力", "D"] ] },
+  { t: "遊學時你更想待在哪個地方？", o: [
+    ["游泳池", "D"], ["圖書館", "B"], ["房間", "C"], ["餐酒館", "A"] ] },
+  { t: "遊學時你最擔心什麼？", o: [
+    ["適應不了新生活的節奏", "C"], ["讀書壓力太緊湊", "D"],
+    ["沒有拿到理想的英文成績", "B"], ["沒有活動可以和其他人交流", "A"] ] },
+  { t: "你希望的學校型態？", o: [
+    ["活動多、容易交朋友", "A"], ["舒適、有放鬆的感覺", "D"],
+    ["高隱私、有自己的喘息空間", "C"], ["效率高、有效學習", "B"] ] },
+  { t: "你的哪個特質最吸引新朋友？", o: [
+    ["親切溫暖、讓人放鬆", "D"], ["條理分明、追求目標", "B"],
+    ["熱情外向、樂於分享", "A"], ["安靜內斂、有深度", "C", 2] ] },
+  { t: "遊學的週末有一整天空檔，你最可能怎麼安排？", o: [
+    ["待在宿舍看書，研究自己感興趣的事", "C"], ["沒計畫，睡到自然醒再決定", "D"],
+    ["約朋友去跳島、潛水或參加活動", "A"], ["整理這週學到的英文", "B"] ] },
+  { t: "想到出國學英文，哪種學習節奏最吸引你？", img: true, o: [
+    ["和朋友邊逛邊聊", "A", 1, "img/q7-1.jpg"], ["戴上耳機專心練習", "C", 1, "img/q7-2.jpg"],
+    ["在圖書館一起衝刺", "B", 1, "img/q7-3.jpg"], ["在海邊悠閒看書", "D", 1, "img/q7-4.jpg"] ] },
+  { t: "要送朋友一份禮物，你第一直覺會選？", o: [
+    ["工具書或年度規劃日曆", "B"], ["演唱會門票", "A"],
+    ["香氛或蠟燭", "C"], ["渡假村住宿券", "D"] ] },
+  { t: "最近最讓你糾結、想突破的課題？", o: [
+    ["有很多計畫，但總覺得時間和資源不夠用", "B"], ["想做改變，但擔心自己無法勝任或適應", "C"],
+    ["想多看看世界，卻一直卡在舒適圈", "A"], ["不確定該快點行動，還是慢慢來比較好", "D"] ] }
+];
+
+const CHIPS = {
+  weeks: ["4 週以下", "4–7 週", "8–11 週", "12–15 週", "16 週以上"],
+  departure: ["3 個月內", "3–6 個月", "半年以上", "還在考慮"],
+  source: ["IG / 短影音", "YouTube 長影片", "親友介紹", "網路搜尋", "Podcast / 訪談", "其他"]
+};
+
+/* ===== 結果（只推薦菲律賓） ===== */
+const TYPES = {
+  A: {
+    img: "img/result-a.jpg", name: "精釀啤酒型", tagline: "天生的探索家，英文要能馬上用在生活裡", color: "#F2A23C", foam: true,
+    desc: "你對新鮮事物充滿熱情，喜歡主動認識不同背景的人。對你來說，語言不只是考試分數，而是打開文化、友誼與冒險的鑰匙。你的能量來自互動和生活體驗，學習環境裡交流和挑戰越多，你越投入、進步也越穩。",
+    tags: ["愛交朋友", "對不同文化好奇", "喜歡嘗試新活動"],
+    needs: ["在實際應用中學習，而不是追逐分數", "課堂外有足夠的口說練習機會", "鼓勵開口和互動，快速建立英文自信"],
+    cities: [
+      { n: "宿霧", k: "半斯巴達・海島生活", d: "多數學校早上一對一密集口說，下午安排團體課和活動，邊練英文邊交朋友。校園氣氛熱絡，生活成本低，假日可以和同學跳島、浮潛、海邊 BBQ，把英文自然用進每一天。" }
+    ],
+    weeks: "8–12 週", weeksWhy: "足夠在課堂打好基礎，也有時間參加活動、融入當地，累積真的敢開口的信心。",
+    styleShort: "半斯巴達", style: "有活動、社交導向、國籍組成多元，在交流中快樂進步。"
+  },
+  B: {
+    img: "img/result-b.jpg", name: "提神飲料型", tagline: "目標型學習者，要在短時間內看到成果", color: "#3BB6E0", can: true,
+    desc: "你有明確的計畫和目標，期待短時間內看到具體進步。你不只是在學英文，而是把它當成邁向下一個人生階段的門票，不論是考到理想成績、申請學校，還是在國際場合自信表達。你很清楚這趟不是隨便學一學，所以不想把時間浪費在沒有目標的環境。",
+    tags: ["重視效率與成果", "喜歡清楚的里程碑", "想考好成績"],
+    needs: ["高密度課程，每天追蹤進度", "集中補強考試技巧與弱項", "在規律環境中累積考試信心"],
+    cities: [
+      { n: "碧瑤", k: "斯巴達・高原學習城市", d: "氣候涼爽，適合長時間專心備考。多數學校採斯巴達制度，每天有明確課表與考核，一對一加小班課從早排到晚。管理嚴謹、環境單純，很適合想閉關衝刺雅思、托福或多益的人。" },
+      { n: "克拉克", k: "封閉式校園・課表緊湊", d: "不少學校是封閉式校園，規範明確、外務少，能每天照進度達標。想要高強度、又希望生活機能比碧瑤方便一點，可以一起比較。" }
+    ],
+    weeks: "8–12 週以上", weeksWhy: "少於 8 週可能還沒適應密集節奏就結束；想看到穩定的分數進步，建議至少 8 週。",
+    styleShort: "斯巴達・考試班", style: "雅思／托福／多益密集班，每天多堂一對一加小團體課，定期小考與進度回顧。"
+  },
+  C: {
+    img: "img/result-c.jpg", name: "黑咖啡型", tagline: "內斂專注，在安靜中累積真實力", color: "#5B3A29",
+    desc: "比起熱鬧社交，你更重視用自己的節奏消化知識。你習慣在安靜環境裡專注累積實力，希望每堂課都能深入練習、不被打擾。對你來說，學習是內在成長，而不是表面功夫。",
+    tags: ["喜歡安靜", "習慣獨立學習", "重視深度"],
+    needs: ["一對一或小班，深度練習聽力與口說", "課表明確，生活簡單安靜", "不用分心於太多活動，能全心投入"],
+    cities: [
+      { n: "碧瑤", k: "山城・遠離干擾", d: "位於山區，氣候涼爽、城市樸實、娛樂選擇少，很適合遠離干擾、專心學習。" },
+      { n: "克拉克", k: "封閉式校園", d: "多為封閉式校園，管理明確、課表緊湊，幾乎沒有額外的社交壓力，適合每天按進度達標。" },
+      { n: "宿霧", k: "斯巴達／半斯巴達校區", d: "宿霧雖以觀光聞名，但也有斯巴達或半斯巴達學校，提供每天 4 到 6 堂一對一，搭配單字考、模擬測驗與出席規定。" }
+    ],
+    weeks: "4–8 週以上", weeksWhy: "你重視內化，較長的時間能先打好聽讀基礎，再慢慢把口說練到流暢。",
+    styleShort: "一對一密集", style: "一對一密集口說課，生活單純、安靜專注的校園。"
+  },
+  D: {
+    img: "img/result-d.jpg", name: "冷泡茶型", tagline: "自然派，在舒服的節奏裡把英文融入生活", color: "#9CC96B",
+    desc: "你喜歡在舒適、有彈性的環境中學習，不希望學習變成壓力或競爭。對你來說，在輕鬆的日常裡慢慢把英文用進生活，比考試進度更重要。你也在意整體體驗：合理的預算、舒服的住宿和愉快的氣氛。",
+    tags: ["喜歡自在的節奏", "邊玩邊學", "在意預算"],
+    needs: ["沒有壓力，節奏自由", "課後有時間探索當地生活", "環境舒適，不需要太多強制作業或考試", "預算親民，兼顧體驗與省錢"],
+    cities: [
+      { n: "克拉克", k: "自由型・生活舒適", d: "有不少以輕鬆學習為特色的學校，課程彈性，一對一口說之外還能選團體討論或休閒選修，在舒服的節奏下累積自信。" },
+      { n: "宿霧", k: "自由型・海島度假感", d: "學費親民，下課和週末可以去海邊、咖啡廳，在度假般的氣氛中把英文用進生活。" }
+    ],
+    weeks: "4–8 週", weeksWhy: "足夠適應環境、建立每天開口的習慣，也能保持新鮮感，不會覺得累。",
+    styleShort: "自由型 ESL", style: "一般 ESL 課程，校園氣氛輕鬆，課程與自由時間比例均衡，費用合理。"
+  }
+};
+const ORDER = ["A", "B", "C", "D"];
+
+/* ===== 狀態 ===== */
+const state = { i: 0, answers: Array(QUESTIONS.length).fill(null), chips: {} };
+const $ = (id) => document.getElementById(id);
+const screens = ["s-intro", "s-q", "s-info", "s-result"];
+function show(id) { screens.forEach(s => $(s).hidden = s !== id); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+function renderQ() {
+  const q = QUESTIONS[state.i];
+  $("q-count").textContent = (state.i + 1) + " / " + QUESTIONS.length;
+  $("q-bar").style.width = ((state.i + 1) / QUESTIONS.length * 100) + "%";
+  $("q-title").textContent = q.t;
+  const box = $("q-opts"); box.innerHTML = ""; box.classList.toggle("grid", !!q.img);
+  q.o.forEach((o, j) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "opt" + (q.img ? " opt-img" : "") + (state.answers[state.i] === j ? " on" : "");
+    b.id = "opt-" + state.i + "-" + j;
+    if (q.img) {
+      b.innerHTML = '<img alt=""><span class="cap"><span class="k">' + (j + 1) + '</span><span></span></span>';
+      b.querySelector("img").src = o[3]; b.querySelector("img").alt = o[0];
+      b.querySelector(".cap").lastChild.textContent = o[0];
+    } else {
+      b.innerHTML = '<span class="k">' + "ABCD"[j] + '</span><span></span>';
+      b.lastChild.textContent = o[0];
+    }
+    b.addEventListener("click", () => {
+      state.answers[state.i] = j;
+      box.querySelectorAll(".opt").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      setTimeout(() => {
+        if (state.i < QUESTIONS.length - 1) { state.i++; renderQ(); } else { show("s-info"); }
+      }, 220);
+    });
+    box.appendChild(b);
+  });
+  $("q-back").style.visibility = "visible";
+}
+
+function score() {
+  const s = { A: 0, B: 0, C: 0, D: 0 };
+  state.answers.forEach((j, qi) => { if (j == null) return; const o = QUESTIONS[qi].o[j]; s[o[1]] += (o[2] || 1); });
+  let best = "A"; ORDER.forEach(k => { if (s[k] > s[best]) best = k; });
+  return { best, s };
+}
+
+function buildChips() {
+  document.querySelectorAll(".chips").forEach(box => {
+    const name = box.dataset.name;
+    CHIPS[name].forEach((label, j) => {
+      const c = document.createElement("button");
+      c.type = "button"; c.className = "chip"; c.id = "chip-" + name + "-" + j; c.textContent = label;
+      c.addEventListener("click", () => {
+        state.chips[name] = label;
+        const f = box.closest(".field"); f.classList.remove("bad"); const m = f.querySelector(".field-err"); if (m) m.remove();
+        box.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+      });
+      box.appendChild(c);
+    });
+  });
+}
+
+function renderResult(name, key) {
+  const t = TYPES[key];
+  $("r-eyebrow").textContent = (name ? name + " 的" : "你的") + "遊學潛能人格";
+  $("r-name").textContent = t.name;
+  $("r-tagline").textContent = t.tagline;
+  $("r-img").src = t.img; $("r-img").alt = t.name;
+  $("r-desc").textContent = t.desc;
+  $("r-tags").innerHTML = ""; t.tags.forEach(x => { const s = document.createElement("span"); s.className = "tag"; s.textContent = x; $("r-tags").appendChild(s); });
+  $("r-needs").innerHTML = ""; t.needs.forEach(x => { const li = document.createElement("li"); li.textContent = x; $("r-needs").appendChild(li); });
+  $("r-cities").innerHTML = "";
+  t.cities.forEach(c => {
+    const d = document.createElement("div"); d.className = "city";
+    d.innerHTML = '<div class="name"><strong></strong><span></span></div><p></p>';
+    d.querySelector("strong").textContent = c.n; d.querySelector("span").textContent = c.k; d.querySelector("p").textContent = c.d;
+    $("r-cities").appendChild(d);
+  });
+  $("r-weeks").textContent = t.weeks; $("r-weeks-why").textContent = t.weeksWhy;
+  $("r-style-short").textContent = t.styleShort; $("r-style").textContent = t.style;
+  const msg = "你好！我是" + (name || "") + "，剛做完遊學潛能測驗，結果是「" + t.name + "」，推薦城市："
+    + t.cities.map(c => c.n).join("、") + "。想預約一對一諮詢！";
+  $("copy-text").textContent = msg;
+  }
+
+function submitToSheet(payload) {
+  if (!SHEET_ENDPOINT) return;
+  try {
+    fetch(SHEET_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {});
+  } catch (e) {}
+}
+
+$("start").addEventListener("click", () => { state.i = 0; renderQ(); show("s-q"); });
+$("q-back").addEventListener("click", () => { if (state.i > 0) { state.i--; renderQ(); } else { show("s-intro"); } });
+$("info-back").addEventListener("click", () => { state.i = QUESTIONS.length - 1; renderQ(); show("s-q"); });
+$("restart").addEventListener("click", () => { state.answers.fill(null); state.i = 0; show("s-intro"); });
+$("copy").addEventListener("click", () => {
+  const txt = $("copy-text").textContent;
+  const done = () => { $("copy").textContent = "已複製"; setTimeout(() => $("copy").textContent = "複製我的結果文字", 1600); };
+  try { navigator.clipboard.writeText(txt).then(done).catch(selectTxt); } catch (e) { selectTxt(); }
+  function selectTxt() { const r = document.createRange(); r.selectNodeContents($("copy-text")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+
+$("info-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("f-name").value.trim(), email = $("f-email").value.trim();
+  const checks = {
+    weeks: [!!state.chips.weeks, "請選擇可以讀幾週"],
+    departure: [!!state.chips.departure, "請選擇出發時間"],
+    level: [!!$("f-level").value, "請選擇英文程度"],
+    source: [!!state.chips.source, "請選擇在哪裡看到我們"],
+    name: [!!name, "請輸入名字"],
+    gender: [!!$("f-gender").value, "請選擇性別"],
+    birth: [!!$("f-birth").value, "請輸入出生日期"],
+    email: [/^\S+@\S+\.\S+$/.test(email), email ? "電子信箱格式不正確" : "請輸入電子信箱"],
+    lineId: [!!$("f-line").value.trim(), "請輸入 LINE ID"]
+  };
+  let firstBad = null;
+  document.querySelectorAll("#info-form .field[data-key]").forEach(f => {
+    const [ok, msg] = checks[f.dataset.key];
+    f.classList.toggle("bad", !ok);
+    let m = f.querySelector(".field-err");
+    if (!ok) { if (!m) { m = document.createElement("span"); m.className = "field-err"; f.appendChild(m); } m.textContent = msg; if (!firstBad) firstBad = f; }
+    else if (m) m.remove();
+  });
+  if (firstBad) {
+    $("info-err").textContent = "還有欄位沒填完，請看紅字提示"; $("info-err").hidden = false;
+    firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  $("info-err").hidden = true;
+  const { best, s } = score();
+  const params = new URLSearchParams(location.search);
+  submitToSheet({
+    time: new Date().toISOString(), result: TYPES[best].name, scores: s,
+    answers: state.answers.map((j, qi) => j == null ? "" : QUESTIONS[qi].o[j][0]),
+    weeks: state.chips.weeks, departure: state.chips.departure, source: state.chips.source || "",
+    level: $("f-level").value, name, gender: $("f-gender").value, birth: $("f-birth").value, email,
+    lineId: $("f-line").value.trim(), utm: params.get("src") || params.get("utm_source") || ""
+  });
+  renderResult(name, best);
+  show("s-result");
+});
+
+buildChips();
+document.querySelectorAll("#info-form input, #info-form select").forEach(el => el.addEventListener("input", () => {
+  const f = el.closest(".field"); if (f && el.value.trim()) { f.classList.remove("bad"); const m = f.querySelector(".field-err"); if (m) m.remove(); }
+}));
+</script>
+</body>
+</html>
